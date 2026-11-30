@@ -517,3 +517,12 @@ if (themeToggle && themeIcon) {
 
 // Initialize dynamic projects
 loadProjects();
+
+// ── LANGUAGE SWITCHER (i18n) ──
+const savedLang = localStorage.getItem('lang') || 'en';
+if (typeof applyLanguage === 'function') {
+    applyLanguage(savedLang);
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+    });
+}
