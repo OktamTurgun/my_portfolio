@@ -1,0 +1,189 @@
+[
+  {
+    "id": "tashkent-puppet-theater",
+    "title": "Tashkent Puppet Theater",
+    "category": "fullstack",
+    "featured": true,
+    "color": "purple",
+    "description": "Full-stack web portal (SPA) and REST API for the state puppet theater. Features an interactive seating layout, Intickets checkout flow, live search, reviews, and multilingual (UZ/RU/EN) i18n support.",
+    "tags": ["React 19", "Vite 6", "Django 6", "DRF", "PostgreSQL", "Redis / Celery", "Tailwind v4", "Docker"],
+    "links": {
+      "github": "https://github.com/OktamTurgun/tashkent-puppet-theater",
+      "demo": "https://marionettes.uz/",
+      "docs": "https://api.marionettes.uz/api/docs/"
+    },
+    "details": {
+      "challenge": "Building a bilingual/trilingual (UZ/RU/EN) state theater portal with real-time interactive hall seating and seamless third-party Intickets checkout integration.",
+      "solution": "Designed a decoupled React 19 SPA + Django 6 REST API architecture with Redis caching for show schedules, Celery async tasks, and Swagger-documented endpoints.",
+      "metrics": ["3 Languages (UZ/RU/EN)", "Interactive Seat Map", "Live Production Portal"],
+      "architecture": ["React 19 + Vite", "Nginx Reverse Proxy", "Django 6 / DRF", "Redis + Celery", "PostgreSQL"]
+    }
+  },
+  {
+    "id": "educore-crm",
+    "title": "EduCore CRM",
+    "category": "backend",
+    "featured": true,
+    "color": "purple",
+    "description": "Multi-school management backend with RBAC, JWT + Google OAuth2, Payme integration, Redis caching, Docker, CI/CD via GitHub Actions. 85 tests. Android frontend connected via live API.",
+    "tags": ["Django", "DRF", "PostgreSQL", "Redis", "Docker", "Celery", "Payme"],
+    "links": {
+      "github": "https://github.com/OktamTurgun/EduCore-CRM",
+      "docs": "https://educore-crm.onrender.com/api/docs/"
+    },
+    "details": {
+      "challenge": "Managing multi-tenant school operations with strict role-based access control, local payment gateway (Payme), and reliable mobile API consumption.",
+      "solution": "Implemented multi-school tenant isolation, JWT + Google OAuth2 auth, Payme webhook verification, AuditMixin trail, soft delete, and automated CI/CD via GitHub Actions.",
+      "metrics": ["85+ Automated Tests", "RBAC + Google OAuth2", "Payme Payment Ready"],
+      "architecture": ["Android Client", "DRF + JWT / OAuth2", "Redis Cache", "Celery Workers", "PostgreSQL"]
+    }
+  },
+  {
+    "id": "ecommerce-api",
+    "title": "E-commerce API",
+    "category": "backend",
+    "featured": true,
+    "color": "purple",
+    "description": "Production-ready RESTful API with JWT auth, product catalog, shopping cart, Stripe payments, Redis caching (12.3x faster), 199 tests, 84% coverage.",
+    "tags": ["Django", "DRF", "PostgreSQL", "Redis", "Celery", "Stripe", "Docker"],
+    "links": {
+      "github": "https://github.com/OktamTurgun/ecommerce-api",
+      "docs": "https://web-production-895e9.up.railway.app/api/docs/"
+    },
+    "details": {
+      "challenge": "Handling high-read product catalog queries and secure asynchronous Stripe checkout without blocking API response times.",
+      "solution": "Added Redis query caching with smart invalidation (achieving 12.3x speedup), Celery background order emails, and comprehensive pytest/unittest coverage.",
+      "metrics": ["12.3x Faster w/ Redis", "199 Passing Tests", "84% Code Coverage"],
+      "architecture": ["REST Client", "Django / DRF", "Redis Cache", "Celery + Stripe", "PostgreSQL"]
+    }
+  },
+  {
+    "id": "instagram-clone-api",
+    "title": "Instagram Clone API",
+    "category": "backend",
+    "featured": true,
+    "color": "pink",
+    "description": "Robust backend featuring dual-channel auth, Celery/Redis for async tasks, and Rate Limiting for security. Fully documented with Swagger/OpenAPI.",
+    "tags": ["Django 5.2", "DRF", "Celery", "Redis", "PostgreSQL", "JWT"],
+    "links": {
+      "github": "https://github.com/OktamTurgun/instagram_clone_api",
+      "docs": "https://instagram-clone-api-yzug.onrender.com/api/docs/"
+    },
+    "details": {
+      "challenge": "Supporting dual-channel registration (email/phone OTP), media-heavy feeds, and protection against brute-force / spam requests.",
+      "solution": "Built custom DRF throttling/rate limiting, async OTP & notification dispatch via Celery/Redis, and OpenAPI 3.0 schema documentation.",
+      "metrics": ["Dual-Channel Auth", "DRF Rate Limiting", "Async Celery Tasks"],
+      "architecture": ["Client App", "DRF + Throttle", "Celery + Redis", "PostgreSQL"]
+    }
+  },
+  {
+    "id": "library-api",
+    "title": "Library API",
+    "category": "backend",
+    "featured": false,
+    "color": "blue",
+    "description": "Library management REST API with JWT auth, CRUD operations, Swagger/ReDoc docs, WhiteNoise static files. Deployed on Railway.",
+    "tags": ["Django", "DRF", "JWT", "Swagger", "Railway"],
+    "links": {
+      "github": "https://github.com/OktamTurgun/library_api"
+    },
+    "details": {
+      "challenge": "Creating a clean, self-documented REST API for book lending, member tracking, and static asset serving in lightweight cloud containers.",
+      "solution": "Structured clean DRF ViewSets with JWT authentication, Swagger/ReDoc interactive docs, and WhiteNoise static file serving.",
+      "metrics": ["JWT Auth", "Swagger & ReDoc", "Railway Deployed"],
+      "architecture": ["REST Client", "Django / DRF", "WhiteNoise", "PostgreSQL"]
+    }
+  },
+  {
+    "id": "news-website",
+    "title": "News Website",
+    "category": "fullstack",
+    "featured": false,
+    "color": "green",
+    "description": "Professional Django news site with admin CMS, category filtering, search, contact form, media uploads, and responsive Bootstrap frontend.",
+    "tags": ["Django", "SQLite", "Bootstrap", "HTML/CSS"],
+    "links": {
+      "github": "https://github.com/OktamTurgun/news-Project",
+      "demo": "https://news-project-864b.onrender.com/en/"
+    },
+    "details": {
+      "challenge": "Delivering a full-featured editorial news portal with multilingual routing, category search, and custom admin workflows.",
+      "solution": "Built with Django MVT architecture, custom template tags, media upload pipelines, and responsive Bootstrap UI.",
+      "metrics": ["Admin CMS", "Full-Text Search", "Live on Render"],
+      "architecture": ["Browser", "Django Templates", "Django ORM", "SQLite / Media"]
+    }
+  },
+  {
+    "id": "password-manager",
+    "title": "Password Manager",
+    "category": "cli",
+    "featured": false,
+    "color": "purple",
+    "description": "Python CLI tool for secure password management with CRUD operations, strong password generation, JSON storage, and unit tests.",
+    "tags": ["Python", "CLI", "JSON", "unittest"],
+    "links": {
+      "github": "https://github.com/OktamTurgun/password_manager"
+    },
+    "details": {
+      "challenge": "Providing a fast, zero-dependency local CLI utility for generating and managing strong credentials.",
+      "solution": "Implemented modular Python CLI commands with cryptographically strong password generation, JSON persistence, and unit tests.",
+      "metrics": ["Zero Dependencies", "Unit Tested", "JSON Persistence"],
+      "architecture": ["CLI Terminal", "Python Core", "JSON Vault"]
+    }
+  },
+  {
+    "id": "library-manager",
+    "title": "Library Manager",
+    "category": "cli",
+    "featured": false,
+    "color": "blue",
+    "description": "Python CLI library management app with full CRUD, sorting, statistics, CSV export, type hints, 25 passing unit tests, and modular architecture.",
+    "tags": ["Python", "CLI", "CSV", "unittest"],
+    "links": {
+      "github": "https://github.com/OktamTurgun/library_manager"
+    },
+    "details": {
+      "challenge": "Designing a strictly typed, testable CLI application with data export and analytics.",
+      "solution": "Applied Python type hints, modular service separation, CSV export utilities, and 25 automated unit tests.",
+      "metrics": ["25 Passing Tests", "Strict Type Hints", "CSV Export"],
+      "architecture": ["CLI Terminal", "Python Services", "CSV / File Store"]
+    }
+  },
+  {
+    "id": "contacts-manager",
+    "title": "Contacts Manager",
+    "category": "cli",
+    "featured": false,
+    "color": "green",
+    "description": "Python CLI contacts app with CRUD operations, phone validation, alphabetical sorting, JSON persistence, and automatic save on change.",
+    "tags": ["Python", "CLI", "JSON", "Validation"],
+    "links": {
+      "github": "https://github.com/OktamTurgun/contacts_manager"
+    },
+    "details": {
+      "challenge": "Ensuring data integrity and instant persistence for a terminal-based contact directory.",
+      "solution": "Added regex-based phone validation, alphabetical sorting, and automatic JSON state synchronization.",
+      "metrics": ["Auto-Save", "Phone Validation", "Clean CRUD"],
+      "architecture": ["CLI Terminal", "Validator Layer", "JSON Storage"]
+    }
+  },
+  {
+    "id": "mini-portfolio",
+    "title": "Mini Portfolio Website",
+    "category": "fullstack",
+    "featured": false,
+    "color": "pink",
+    "description": "Responsive personal portfolio with light/dark mode toggle, smooth scroll, hamburger menu, and project showcase section.",
+    "tags": ["HTML5", "CSS3", "JavaScript", "Responsive"],
+    "links": {
+      "github": "https://github.com/OktamTurgun/mini-portfolio-website",
+      "demo": "https://comfy-lokum-999257.netlify.app/"
+    },
+    "details": {
+      "challenge": "Building a lightweight, framework-free responsive personal site with smooth theme switching.",
+      "solution": "Crafted semantic HTML5, CSS custom properties for theming, and vanilla JS interactions.",
+      "metrics": ["Zero Frameworks", "Dark/Light Mode", "Netlify Deployed"],
+      "architecture": ["HTML5", "CSS3 Variables", "Vanilla JS"]
+    }
+  }
+]

@@ -15,16 +15,47 @@
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://oktamturgun.github.io/">
+    <meta property="og:url" content="https://oktamturgun.github.io/my_portfolio/">
     <meta property="og:title" content="Uktam Turgunov | Backend Python Developer">
     <meta property="og:description" content="Production-ready API va backend tizimlar yaratish bo'yicha 2+ yillik tajribaga ega dasturchi portfoliosi.">
-    <meta property="og:image" content="assets/images/portfolio-preview.jpg">
+    <meta property="og:image" content="https://oktamturgun.github.io/my_portfolio/assets/images/avatar.webp">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:title" content="Uktam Turgunov | Backend Python Developer">
     <meta property="twitter:description" content="Production-ready API va backend tizimlar yaratish bo'yicha 2+ yillik tajribaga ega dasturchi portfoliosi.">
-    <meta property="twitter:image" content="assets/images/portfolio-preview.jpg">
+    <meta property="twitter:image" content="https://oktamturgun.github.io/my_portfolio/assets/images/avatar.webp">
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Uktam Turgunov",
+      "jobTitle": "Backend Python Developer",
+      "url": "https://oktamturgun.github.io/my_portfolio/",
+      "sameAs": [
+        "https://github.com/OktamTurgun",
+        "https://linkedin.com/in/uktam-turgunov",
+        "https://t.me/uktamturgunov"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Tashkent",
+        "addressCountry": "UZ"
+      }
+    }
+    </script>
+
+    <!-- Prevent Theme Flash (FOUC) -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+    </script>
 
     <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
 
@@ -48,6 +79,9 @@
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
     <!-- Navigation -->
     <nav class="navbar navbar-expand-lg">
         <!-- Sidebar Overlay inside nav to share stacking context -->
@@ -91,12 +125,15 @@
 
                 <!-- O'ng tomondagi iconlar -->
                 <div class="navbar-icons">
-                    <a href="https://github.com/OktamTurgun" target="_blank" class="navbar-icon" aria-label="GitHub Profile" title="GitHub">
+                    <a href="https://github.com/OktamTurgun" target="_blank" rel="noopener noreferrer" class="navbar-icon" aria-label="GitHub Profile" title="GitHub">
                         <i class="fab fa-github"></i>
                     </a>
-                    <a href="https://linkedin.com/in/uktam-turgunov" target="_blank" class="navbar-icon" aria-label="LinkedIn Profile" title="LinkedIn">
+                    <a href="https://linkedin.com/in/uktam-turgunov" target="_blank" rel="noopener noreferrer" class="navbar-icon" aria-label="LinkedIn Profile" title="LinkedIn">
                         <i class="fab fa-linkedin"></i>
                     </a>
+                    <button id="cmdPaletteBtn" class="navbar-icon" aria-label="Open command palette" title="Quick Search (Ctrl+K)">
+                        <i class="fas fa-terminal"></i>
+                    </button>
                     <button id="theme-toggle" class="navbar-icon" aria-label="Toggle theme" title="Toggle theme">
                         <i id="theme-icon" class="fas fa-moon"></i>
                     </button>
@@ -219,15 +256,15 @@
                         <!-- Stats Section -->
                         <div class="stats">
                             <div class="stat-item">
-                                <div class="stat-number">10+</div>
+                                <div class="stat-number" data-target="10" data-suffix="+">10+</div>
                                 <div class="stat-label">Completed Projects</div>
                             </div>
                             <div class="stat-item">
-                                <div class="stat-number">85+</div>
+                                <div class="stat-number" data-target="85" data-suffix="+">85+</div>
                                 <div class="stat-label">Unit Tests Written</div>
                             </div>
                             <div class="stat-item">
-                                <div class="stat-number">2+</div>
+                                <div class="stat-number" data-target="2" data-suffix="+">2+</div>
                                 <div class="stat-label">Years of Learning</div>
                             </div>
                         </div>
@@ -345,275 +382,16 @@
                 Real backends built with Django, DRF, PostgreSQL and deployed to production.
             </p>
 
-            <div class="projects-grid">
+            <!-- Project Category Filters -->
+            <div class="project-filters fade-in" role="tablist" aria-label="Filter projects by category">
+                <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All <span class="filter-count" id="count-all">10</span></button>
+                <button class="filter-btn" data-filter="fullstack" role="tab" aria-selected="false">Full-Stack</button>
+                <button class="filter-btn" data-filter="backend" role="tab" aria-selected="false">Backend API</button>
+                <button class="filter-btn" data-filter="cli" role="tab" aria-selected="false">CLI / Python</button>
+            </div>
 
-                <!-- Tashkent Puppet Theater -->
-                <div class="project-card fade-in purple-card">
-                    <div class="project-header">
-                        <div class="project-icon purple"></div>
-                        <h4 class="project-title">Tashkent Puppet Theater</h4>
-                    </div>
-                    <p class="project-description">
-                        Full-stack web portal (SPA) and REST API for the state puppet theater. 
-                        Features an interactive seating layout, Intickets checkout flow, live search, 
-                        reviews, and multilingual (UZ/RU/EN) i18n support.
-                    </p>
-                    <div class="tech-tags">
-                        <span class="tech-tag">React 19</span>
-                        <span class="tech-tag">Vite 6</span>
-                        <span class="tech-tag">Django 6</span>
-                        <span class="tech-tag">DRF</span>
-                        <span class="tech-tag">PostgreSQL</span>
-                        <span class="tech-tag">Redis / Celery</span>
-                        <span class="tech-tag">Tailwind v4</span>
-                        <span class="tech-tag">Docker</span>
-                    </div>
-                    <div class="project-links" style="margin-top:1rem;display:flex;gap:0.8rem;flex-wrap:wrap;">
-                        <a href="https://github.com/OktamTurgun/tashkent-puppet-theater" target="_blank" class="btn-secondary" style="padding:0.4rem 1rem;font-size:0.8rem;">
-                            <i class="fab fa-github"></i> GitHub
-                        </a>
-                        <a href="https://marionettes.uz/" target="_blank" class="btn-live-demo">
-                            <i class="fas fa-external-link-alt"></i> Live Demo
-                        </a>
-                        <a href="https://api.marionettes.uz/api/docs/" target="_blank" class="btn-secondary" style="padding:0.4rem 1rem;font-size:0.8rem;">
-                            <i class="fas fa-book"></i> API Docs
-                        </a>
-                    </div>
-                </div>
-
-                <!-- EduCore CRM -->
-                <div class="project-card fade-in purple-card">
-                    <div class="project-header">
-                        <div class="project-icon purple"></div>
-                        <h4 class="project-title">EduCore CRM</h4>
-                    </div>
-                    <p class="project-description">
-                        Multi-school management backend with RBAC, JWT + Google OAuth2, 
-                        Payme integration, Redis caching, Docker, CI/CD via GitHub Actions. 
-                        85 tests. Android frontend connected via live API.
-                    </p>
-                    <div class="tech-tags">
-                        <span class="tech-tag">Django</span>
-                        <span class="tech-tag">DRF</span>
-                        <span class="tech-tag">PostgreSQL</span>
-                        <span class="tech-tag">Redis</span>
-                        <span class="tech-tag">Docker</span>
-                        <span class="tech-tag">Celery</span>
-                        <span class="tech-tag">Payme</span>
-                    </div>
-                    <div class="project-links" style="margin-top:1rem;display:flex;gap:0.8rem;">
-                        <a href="https://github.com/OktamTurgun/EduCore-CRM" target="_blank" class="btn-secondary" style="padding:0.4rem 1rem;font-size:0.8rem;">
-                            <i class="fab fa-github"></i> GitHub
-                        </a>
-                        <a href="https://educore-crm.onrender.com/api/docs/" target="_blank" class="btn-live-demo">
-                            <i class="fas fa-external-link-alt"></i> Live Demo
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 1. E-commerce API -->
-                <div class="project-card fade-in purple-card">
-                    <div class="project-header">
-                        <div class="project-icon purple"></div>
-                        <h4 class="project-title">E-commerce API</h4>
-                    </div>
-                    <p class="project-description">
-                        Production-ready RESTful API with JWT auth, product catalog, shopping cart,
-                        Stripe payments, Redis caching (12.3x faster), 199 tests, 84% coverage.
-                    </p>
-                    <div class="tech-tags">
-                        <span class="tech-tag">Django</span>
-                        <span class="tech-tag">DRF</span>
-                        <span class="tech-tag">PostgreSQL</span>
-                        <span class="tech-tag">Redis</span>
-                        <span class="tech-tag">Celery</span>
-                        <span class="tech-tag">Stripe</span>
-                        <span class="tech-tag">Docker</span>
-                    </div>
-                    <div class="project-links" style="margin-top:1rem;display:flex;gap:0.8rem;">
-                        <a href="https://github.com/OktamTurgun/ecommerce-api" target="_blank" class="btn-secondary" style="padding:0.4rem 1rem;font-size:0.8rem;">
-                            <i class="fab fa-github"></i> GitHub
-                        </a>
-                        <a href="https://web-production-895e9.up.railway.app/api/docs/" target="_blank" class="btn-live-demo">
-                            <i class="fas fa-external-link-alt"></i> Live Demo
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 2. Instagram Clone API -->
-                <div class="project-card fade-in pink-card">
-                    <div class="project-header">
-                        <div class="project-icon pink"></div>
-                        <h4 class="project-title">Instagram Clone API</h4>
-                    </div>
-                    <p class="project-description">
-                        <strong>Robust backend</strong> featuring dual-channel auth, 
-                        <strong>Celery/Redis</strong> for async tasks, and <strong>Rate Limiting</strong> for security. 
-                        Fully documented with Swagger/OpenAPI.
-                    </p>
-                    <div class="tech-tags">
-                        <span class="tech-tag">Django 5.2</span>
-                        <span class="tech-tag">DRF</span>
-                        <span class="tech-tag">Celery</span>
-                        <span class="tech-tag">Redis</span>
-                        <span class="tech-tag">PostgreSQL</span>
-                        <span class="tech-tag">JWT</span>
-                    </div>
-                    <div class="project-links" style="margin-top:1rem;display:flex;gap:0.8rem;">
-                        <a href="https://github.com/OktamTurgun/instagram_clone_api" target="_blank" class="btn-secondary" style="padding:0.4rem 1rem;font-size:0.8rem;">
-                            <i class="fab fa-github"></i> GitHub
-                        </a>
-                        <a href="https://instagram-clone-api-yzug.onrender.com/api/docs/" target="_blank" class="btn-live-demo">
-                            <i class="fas fa-external-link-alt"></i> Live Demo
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 3. Library API -->
-                <div class="project-card fade-in blue-card">
-                    <div class="project-header">
-                        <div class="project-icon blue"></div>
-                        <h4 class="project-title">Library API</h4>
-                    </div>
-                    <p class="project-description">
-                        Library management REST API with JWT auth, CRUD operations, Swagger/ReDoc docs,
-                        WhiteNoise static files. Deployed on Railway.
-                    </p>
-                    <div class="tech-tags">
-                        <span class="tech-tag">Django</span>
-                        <span class="tech-tag">DRF</span>
-                        <span class="tech-tag">JWT</span>
-                        <span class="tech-tag">Swagger</span>
-                        <span class="tech-tag">Railway</span>
-                    </div>
-                    <div class="project-links" style="margin-top:1rem;display:flex;gap:0.8rem;">
-                        <a href="https://github.com/OktamTurgun/library_api" target="_blank" class="btn-secondary" style="padding:0.4rem 1rem;font-size:0.8rem;">
-                            <i class="fab fa-github"></i> GitHub
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 4. News Project -->
-                <div class="project-card fade-in green-card">
-                    <div class="project-header">
-                        <div class="project-icon green"></div>
-                        <h4 class="project-title">News Website</h4>
-                    </div>
-                    <p class="project-description">
-                        Professional Django news site with admin CMS, category filtering,
-                        search, contact form, media uploads, and responsive Bootstrap frontend.
-                    </p>
-                    <div class="tech-tags">
-                        <span class="tech-tag">Django</span>
-                        <span class="tech-tag">SQLite</span>
-                        <span class="tech-tag">Bootstrap</span>
-                        <span class="tech-tag">HTML/CSS</span>
-                    </div>
-                    <div class="project-links" style="margin-top:1rem;display:flex;gap:0.8rem;">
-                        <a href="https://github.com/OktamTurgun/news-Project" target="_blank" class="btn-secondary" style="padding:0.4rem 1rem;font-size:0.8rem;">
-                            <i class="fab fa-github"></i> GitHub
-                        </a>
-                        <a href="https://news-project-864b.onrender.com/en/" target="_blank" class="btn-live-demo">
-                            <i class="fas fa-external-link-alt"></i> Live Demo
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 5. Password Manager -->
-                <div class="project-card fade-in purple-card">
-                    <div class="project-header">
-                        <div class="project-icon purple"></div>
-                        <h4 class="project-title">Password Manager</h4>
-                    </div>
-                    <p class="project-description">
-                        Python CLI tool for secure password management with CRUD operations,
-                        strong password generation, JSON storage, and unit tests.
-                    </p>
-                    <div class="tech-tags">
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">CLI</span>
-                        <span class="tech-tag">JSON</span>
-                        <span class="tech-tag">unittest</span>
-                    </div>
-                    <div class="project-links" style="margin-top:1rem;display:flex;gap:0.8rem;">
-                        <a href="https://github.com/OktamTurgun/password_manager" target="_blank" class="btn-secondary" style="padding:0.4rem 1rem;font-size:0.8rem;">
-                            <i class="fab fa-github"></i> GitHub
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 6. Library Manager -->
-                <div class="project-card fade-in blue-card">
-                    <div class="project-header">
-                        <div class="project-icon blue"></div>
-                        <h4 class="project-title">Library Manager</h4>
-                    </div>
-                    <p class="project-description">
-                        Python CLI library management app with full CRUD, sorting, statistics,
-                        CSV export, type hints, 25 passing unit tests, and modular architecture.
-                    </p>
-                    <div class="tech-tags">
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">CLI</span>
-                        <span class="tech-tag">CSV</span>
-                        <span class="tech-tag">unittest</span>
-                    </div>
-                    <div class="project-links" style="margin-top:1rem;display:flex;gap:0.8rem;">
-                        <a href="https://github.com/OktamTurgun/library_manager" target="_blank" class="btn-secondary" style="padding:0.4rem 1rem;font-size:0.8rem;">
-                            <i class="fab fa-github"></i> GitHub
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 7. Contacts Manager -->
-                <div class="project-card fade-in green-card">
-                    <div class="project-header">
-                        <div class="project-icon green"></div>
-                        <h4 class="project-title">Contacts Manager</h4>
-                    </div>
-                    <p class="project-description">
-                        Python CLI contacts app with CRUD operations, phone validation,
-                        alphabetical sorting, JSON persistence, and automatic save on change.
-                    </p>
-                    <div class="tech-tags">
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">CLI</span>
-                        <span class="tech-tag">JSON</span>
-                        <span class="tech-tag">Validation</span>
-                    </div>
-                    <div class="project-links" style="margin-top:1rem;display:flex;gap:0.8rem;">
-                        <a href="https://github.com/OktamTurgun/contacts_manager" target="_blank" class="btn-secondary" style="padding:0.4rem 1rem;font-size:0.8rem;">
-                            <i class="fab fa-github"></i> GitHub
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 8. Mini Portfolio -->
-                <div class="project-card fade-in pink-card">
-                    <div class="project-header">
-                        <div class="project-icon pink"></div>
-                        <h4 class="project-title">Mini Portfolio Website</h4>
-                    </div>
-                    <p class="project-description">
-                        Responsive personal portfolio with light/dark mode toggle,
-                        smooth scroll, hamburger menu, and project showcase section.
-                    </p>
-                    <div class="tech-tags">
-                        <span class="tech-tag">HTML5</span>
-                        <span class="tech-tag">CSS3</span>
-                        <span class="tech-tag">JavaScript</span>
-                        <span class="tech-tag">Responsive</span>
-                    </div>
-                    <div class="project-links" style="margin-top:1rem;display:flex;gap:0.8rem;">
-                        <a href="https://github.com/OktamTurgun/mini-portfolio-website" target="_blank" class="btn-secondary" style="padding:0.4rem 1rem;font-size:0.8rem;">
-                            <i class="fab fa-github"></i> GitHub
-                        </a>
-                        <a href="https://comfy-lokum-999257.netlify.app/" target="_blank" class="btn-live-demo">
-                            <i class="fas fa-external-link-alt"></i> Live Demo
-                        </a>
-                    </div>
-                </div>
-
+            <div class="projects-grid" id="projectsGrid">
+                <!-- Dynamically rendered from projects.json -->
             </div>
 
             <!-- CTA Section -->
@@ -638,7 +416,7 @@
         <div class="container">
             <h2 class="section-title fade-in">Contact</h2>
             <p class="section-subtitle text-center fade-in">
-                Open to junior backend roles, internships, and freelance projects.. Let's build something.
+                Open to junior backend roles, internships, and freelance projects. Let's build something.
             </p>
 
             <div class="row g-5 mt-2">
@@ -689,7 +467,7 @@
                             <textarea id="fmessage" placeholder="Tell me about your project or opportunity..." rows="5"></textarea>
                         </div>
 
-                        <button onclick="sendMessage()" class="btn-send">
+                        <button id="sendBtn" onclick="sendMessage()" class="btn-send">
                             <i class="fas fa-paper-plane me-2"></i> Send Message
                         </button>
 
@@ -741,7 +519,36 @@
         </div>
     </footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <!-- Project Architecture & Details Modal -->
+    <div class="custom-modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="custom-modal">
+            <div class="custom-modal-header">
+                <div>
+                    <span class="modal-category-badge" id="modalCategory">Backend</span>
+                    <h3 id="modalTitle" class="modal-title">Project Title</h3>
+                </div>
+                <button class="modal-close-btn" id="closeProjectModal" aria-label="Close modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="custom-modal-body" id="modalBody">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Command Palette (Ctrl + K) -->
+    <div class="cmd-overlay" id="cmdModal" role="dialog" aria-modal="true" aria-label="Command Palette">
+        <div class="cmd-box">
+            <div class="cmd-input-wrap">
+                <i class="fas fa-search"></i>
+                <input type="text" id="cmdInput" placeholder="Search projects, sections, or commands..." autocomplete="off">
+                <kbd>ESC</kbd>
+            </div>
+            <div class="cmd-results" id="cmdResults"></div>
+        </div>
+    </div>
+
     <script src="assets/js/main.js"></script>
 </body>
 </html>

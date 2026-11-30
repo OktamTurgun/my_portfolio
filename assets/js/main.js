@@ -7,38 +7,76 @@ const revealObserver = new IntersectionObserver((entries) => {
     });
 }, { threshold: 0.1 });
 
-document.querySelectorAll('.fade-in, .experience-item, .project-card').forEach(el => {
-    revealObserver.observe(el);
-});
+function observeRevealElements(root = document) {
+    root.querySelectorAll('.fade-in, .experience-item, .project-card').forEach(el => {
+        revealObserver.observe(el);
+    });
+}
+observeRevealElements();
 
-// Project card animatsiyasini kechiktirish (stagger)
-document.querySelectorAll('.project-card').forEach((card, i) => {
-    card.style.transitionDelay = `${i * 0.1}s`;
-});
-
-
-// ── ACTIVE NAV LINK (scroll orqali) ──
-const sections = ['start', 'about', 'experience', 'projects', 'contact'];
+// ── ACTIVE NAV LINK (Intersection Observer - layout thrashing yo'q) ──
 const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            navLinks.forEach(link => {
+                link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+            });
+        }
+    });
+}, { rootMargin: '-35% 0px -55% 0px' });
+
+['start', 'about', 'experience', 'projects', 'contact'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) sectionObserver.observe(el);
+});
+
+// ── SCROLL PROGRESS BAR & BACK TO TOP ──
+const scrollProgress = document.getElementById('scrollProgress');
+const backToTopBtn = document.getElementById('backToTop');
 
 window.addEventListener('scroll', () => {
-    let current = 'start';
+    const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+    const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    if (scrollProgress && scrollHeight > 0) {
+        scrollProgress.style.width = `${(scrollTop / scrollHeight) * 100}%`;
+    }
+    if (backToTopBtn) {
+        backToTopBtn.style.display = scrollTop > 300 ? 'block' : 'none';
+    }
+}, { passive: true });
 
-    sections.forEach(id => {
-        const el = document.getElementById(id);
-        if (el && window.scrollY >= el.offsetTop - 120) {
-            current = id;
-        }
+if (backToTopBtn) {
+    backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     });
+}
 
-    navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === '#' + current) {
-            link.classList.add('active');
-        }
+// ── ANIMATED STAT COUNTERS ──
+const statsObserver = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.querySelectorAll('.stat-number[data-target]').forEach(el => {
+            const target = parseInt(el.dataset.target, 10);
+            const suffix = el.dataset.suffix || '';
+            const duration = 900;
+            const startTime = performance.now();
+
+            function tick(now) {
+                const progress = Math.min((now - startTime) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                el.textContent = `${Math.round(target * eased)}${suffix}`;
+                if (progress < 1) requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+        });
+        obs.unobserve(entry.target);
     });
-});
+}, { threshold: 0.4 });
 
+const statsContainer = document.querySelector('.stats');
+if (statsContainer) statsObserver.observe(statsContainer);
 
 // ── MOBILE MENU (Custom Sidebar Drawer) ──
 const menuToggler = document.getElementById('menuToggler');
@@ -49,36 +87,225 @@ const sidebarOverlay = document.getElementById('sidebarOverlay');
 function openSidebarMenu() {
     if (sidebar) sidebar.classList.add('show');
     if (sidebarOverlay) sidebarOverlay.classList.add('show');
-    document.body.style.overflow = 'hidden'; // Background scroll to'xtatish
+    document.body.style.overflow = 'hidden';
 }
 
 function closeSidebarMenu() {
     if (sidebar) sidebar.classList.remove('show');
     if (sidebarOverlay) sidebarOverlay.classList.remove('show');
-    document.body.style.overflow = ''; // Scrollni qaytarish
+    document.body.style.overflow = '';
 }
 
-if (menuToggler) {
-    menuToggler.addEventListener('click', openSidebarMenu);
-}
+if (menuToggler) menuToggler.addEventListener('click', openSidebarMenu);
+if (sidebarClose) sidebarClose.addEventListener('click', closeSidebarMenu);
+if (sidebarOverlay) sidebarOverlay.addEventListener('click', closeSidebarMenu);
 
-if (sidebarClose) {
-    sidebarClose.addEventListener('click', closeSidebarMenu);
-}
-
-if (sidebarOverlay) {
-    sidebarOverlay.addEventListener('click', closeSidebarMenu);
-}
-
-// Navigatsiya linklar bosilganda menyuni yopish
-document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+navLinks.forEach(link => {
     link.addEventListener('click', () => {
-        if (window.innerWidth < 992) {
-            closeSidebarMenu();
-        }
+        if (window.innerWidth < 992) closeSidebarMenu();
     });
 });
 
+// ── PROJECTS LOADING & FILTERING ──
+let allProjects = [];
+const projectsGrid = document.getElementById('projectsGrid');
+const filterButtons = document.querySelectorAll('.filter-btn');
+
+async function loadProjects() {
+    if (!projectsGrid) return;
+    try {
+        const res = await fetch('projects.json');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        allProjects = await res.json();
+        const countAll = document.getElementById('count-all');
+        if (countAll) countAll.textContent = allProjects.length;
+        renderProjects('all');
+    } catch (err) {
+        projectsGrid.innerHTML = `<p style="color:var(--text-secondary);text-align:center;grid-column:1/-1;">Unable to load projects dynamically. Please open via a local server or GitHub Pages.</p>`;
+    }
+}
+
+function createProjectCard(project, index) {
+    const card = document.createElement('div');
+    card.className = `project-card fade-in ${project.color}-card`;
+    card.style.transitionDelay = `${Math.min(index, 5) * 0.08}s`;
+
+    const tagsHtml = project.tags.map(t => `<span class="tech-tag">${t}</span>`).join('');
+    const links = project.links || {};
+
+    let linksHtml = '';
+    if (links.github) {
+        linksHtml += `<a href="${links.github}" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:0.4rem 1rem;font-size:0.8rem;"><i class="fab fa-github"></i> GitHub</a>`;
+    }
+    if (links.demo) {
+        linksHtml += `<a href="${links.demo}" target="_blank" rel="noopener noreferrer" class="btn-live-demo"><i class="fas fa-external-link-alt"></i> Live Demo</a>`;
+    }
+    if (links.docs) {
+        linksHtml += `<a href="${links.docs}" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:0.4rem 1rem;font-size:0.8rem;"><i class="fas fa-book"></i> API Docs</a>`;
+    }
+    linksHtml += `<button type="button" class="btn-details" data-project-id="${project.id}"><i class="fas fa-diagram-project"></i> Architecture</button>`;
+
+    card.innerHTML = `
+        <div class="project-header">
+            <div class="project-icon ${project.color}"></div>
+            <h4 class="project-title">${project.title}</h4>
+        </div>
+        <p class="project-description">${project.description}</p>
+        <div class="tech-tags">${tagsHtml}</div>
+        <div class="project-links" style="margin-top:1rem;display:flex;gap:0.65rem;flex-wrap:wrap;">
+            ${linksHtml}
+        </div>
+    `;
+
+    card.querySelector('.btn-details').addEventListener('click', () => openProjectModal(project));
+    return card;
+}
+
+function renderProjects(filter) {
+    if (!projectsGrid) return;
+    const filtered = filter === 'all' ? allProjects : allProjects.filter(p => p.category === filter);
+    projectsGrid.innerHTML = '';
+    filtered.forEach((project, idx) => {
+        const card = createProjectCard(project, idx);
+        projectsGrid.appendChild(card);
+        revealObserver.observe(card);
+    });
+}
+
+filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        renderProjects(btn.dataset.filter);
+    });
+});
+
+// ── ARCHITECTURE & DETAILS MODAL ──
+const projectModal = document.getElementById('projectModal');
+const closeProjectModalBtn = document.getElementById('closeProjectModal');
+
+function openProjectModal(project) {
+    if (!projectModal) return;
+    const categoryNames = { fullstack: 'Full-Stack Web', backend: 'Backend API', cli: 'CLI / Python' };
+    document.getElementById('modalCategory').textContent = categoryNames[project.category] || project.category;
+    document.getElementById('modalTitle').textContent = project.title;
+
+    const details = project.details || {};
+    const metricsHtml = (details.metrics || []).map(m => `<span class="metric-pill"><i class="fas fa-check-circle me-1"></i>${m}</span>`).join('');
+    const archHtml = (details.architecture || []).map((node, i, arr) =>
+        `<span class="arch-node">${node}</span>${i < arr.length - 1 ? '<i class="fas fa-arrow-right arch-arrow"></i>' : ''}`
+    ).join('');
+
+    document.getElementById('modalBody').innerHTML = `
+        <div class="modal-metrics">${metricsHtml}</div>
+        <div class="modal-section-label">System Architecture Flow</div>
+        <div class="arch-flow">${archHtml}</div>
+        <div class="modal-section-label">Challenge</div>
+        <p class="modal-text">${details.challenge || project.description}</p>
+        <div class="modal-section-label">Engineering Solution</div>
+        <p class="modal-text" style="margin-bottom:0;">${details.solution || ''}</p>
+    `;
+
+    projectModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeProjectModal() {
+    if (!projectModal) return;
+    projectModal.classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+if (closeProjectModalBtn) closeProjectModalBtn.addEventListener('click', closeProjectModal);
+if (projectModal) {
+    projectModal.addEventListener('click', (e) => {
+        if (e.target === projectModal) closeProjectModal();
+    });
+}
+
+// ── COMMAND PALETTE (Ctrl + K) ──
+const cmdModal = document.getElementById('cmdModal');
+const cmdInput = document.getElementById('cmdInput');
+const cmdResults = document.getElementById('cmdResults');
+const cmdPaletteBtn = document.getElementById('cmdPaletteBtn');
+
+function openCmdPalette() {
+    if (!cmdModal) return;
+    cmdModal.classList.add('open');
+    cmdInput.value = '';
+    renderCmdResults('');
+    setTimeout(() => cmdInput.focus(), 30);
+}
+
+function closeCmdPalette() {
+    if (!cmdModal) return;
+    cmdModal.classList.remove('open');
+}
+
+function getCmdActions() {
+    const baseActions = [
+        { label: 'Go to Start', sub: 'Section', action: () => { location.hash = '#start'; } },
+        { label: 'Go to About', sub: 'Section', action: () => { location.hash = '#about'; } },
+        { label: 'Go to Experience', sub: 'Section', action: () => { location.hash = '#experience'; } },
+        { label: 'Go to Projects', sub: 'Section', action: () => { location.hash = '#projects'; } },
+        { label: 'Go to Contact', sub: 'Section', action: () => { location.hash = '#contact'; } },
+        { label: 'Toggle Dark / Light Theme', sub: 'Action', action: () => themeToggle?.click() },
+        { label: 'Download CV (PDF)', sub: 'Resume', action: () => downloadCV() }
+    ];
+    const projectActions = allProjects.map(p => ({
+        label: p.title,
+        sub: `Project • ${p.tags.slice(0, 3).join(', ')}`,
+        action: () => openProjectModal(p)
+    }));
+    return [...projectActions, ...baseActions];
+}
+
+function renderCmdResults(query) {
+    if (!cmdResults) return;
+    const q = query.trim().toLowerCase();
+    const matches = getCmdActions().filter(item =>
+        item.label.toLowerCase().includes(q) || item.sub.toLowerCase().includes(q)
+    ).slice(0, 8);
+
+    if (matches.length === 0) {
+        cmdResults.innerHTML = '<div class="cmd-empty">No matching projects or commands found.</div>';
+        return;
+    }
+
+    cmdResults.innerHTML = '';
+    matches.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'cmd-item';
+        div.innerHTML = `<span>${item.label}</span><span class="cmd-item-sub">${item.sub}</span>`;
+        div.addEventListener('click', () => {
+            closeCmdPalette();
+            item.action();
+        });
+        cmdResults.appendChild(div);
+    });
+}
+
+if (cmdPaletteBtn) cmdPaletteBtn.addEventListener('click', openCmdPalette);
+if (cmdInput) cmdInput.addEventListener('input', (e) => renderCmdResults(e.target.value));
+if (cmdModal) {
+    cmdModal.addEventListener('click', (e) => {
+        if (e.target === cmdModal) closeCmdPalette();
+    });
+}
+
+document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        cmdModal?.classList.contains('open') ? closeCmdPalette() : openCmdPalette();
+    } else if (e.key === 'Escape') {
+        closeCmdPalette();
+        closeProjectModal();
+    }
+});
 
 // ── CONTACT FORM ──
 function sendMessage() {
@@ -87,99 +314,87 @@ function sendMessage() {
     const subject = document.getElementById('fsubject').value.trim();
     const message = document.getElementById('fmessage').value.trim();
     const status  = document.getElementById('formStatus');
+    const sendBtn = document.getElementById('sendBtn');
+
+    const showStatus = (text, isError = false) => {
+        status.textContent = text;
+        status.style.display = 'block';
+        status.style.background = isError ? 'rgba(239,68,68,0.1)' : 'rgba(16,185,129,0.1)';
+        status.style.border = `1px solid ${isError ? '#ef4444' : '#10b981'}`;
+        status.style.color = isError ? '#ef4444' : '#10b981';
+    };
 
     if (!name || !email || !message) {
-        status.textContent = '⚠ Please fill in all required fields.';
-        status.style.display = 'block';
-        status.style.background = 'rgba(239,68,68,0.1)';
-        status.style.border = '1px solid #ef4444';
-        status.style.color = '#ef4444';
+        showStatus('⚠ Please fill in all required fields.', true);
         return;
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
-        status.textContent = '⚠ Please enter a valid email address.';
-        status.style.display = 'block';
-        status.style.background = 'rgba(239,68,68,0.1)';
-        status.style.border = '1px solid #ef4444';
-        status.style.color = '#ef4444';
+        showStatus('⚠ Please enter a valid email address.', true);
         return;
     }
 
+    if (sendBtn) {
+        sendBtn.disabled = true;
+        sendBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> Sending...';
+    }
+
     emailjs.send("service_18ih6u8", "template_upkjxdk", {
-        name: name,
-        email: email,
-        subject: subject,
-        message: message,
+        name,
+        email,
+        subject,
+        message,
     })
     .then(() => {
-        status.textContent = '✓ Message sent! I will reply soon.';
-        status.style.display = 'block';
-        status.style.background = 'rgba(16,185,129,0.1)';
-        status.style.border = '1px solid #10b981';
-        status.style.color = '#10b981';
-        // Formani tozalash
+        showStatus('✓ Message sent! I will reply soon.');
         document.getElementById('fname').value = '';
         document.getElementById('femail').value = '';
         document.getElementById('fsubject').value = '';
         document.getElementById('fmessage').value = '';
     })
     .catch(() => {
-        status.textContent = '✗ Something went wrong. Try emailing directly.';
-        status.style.display = 'block';
-        status.style.background = 'rgba(239,68,68,0.1)';
-        status.style.border = '1px solid #ef4444';
-        status.style.color = '#ef4444';
+        showStatus('✗ Something went wrong. Try emailing directly.', true);
+    })
+    .finally(() => {
+        if (sendBtn) {
+            sendBtn.disabled = false;
+            sendBtn.innerHTML = '<i class="fas fa-paper-plane me-2"></i> Send Message';
+        }
     });
 }
 
 // ── CV DOWNLOAD ──
 function downloadCV(e) {
-    e.preventDefault();
+    if (e) e.preventDefault();
     const a = document.createElement('a');
-    a.href = 'assets/docs/resume.pdf';
+    a.href = 'assets/docs/resume_uktam_turgunov.pdf';
     a.download = 'Uktam_Turgunov_CV.pdf';
     a.click();
 }
 
-// ── BACK TO TOP BUTTON ──
-const backToTopBtn = document.getElementById("backToTop");
-
-if (backToTopBtn) {
-    window.addEventListener('scroll', function() {
-        if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
-            backToTopBtn.style.display = "block";
-        } else {
-            backToTopBtn.style.display = "none";
-        }
-    });
-
-    backToTopBtn.onclick = function() {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    };
-}
-
+// ── THEME TOGGLE ──
 const themeToggle = document.getElementById('theme-toggle');
 const themeIcon = document.getElementById('theme-icon');
-const currentTheme = localStorage.getItem('theme');
 
-// Sahifa yuklanganda mavzuni tekshirish
-if (currentTheme === 'light') {
-    document.documentElement.setAttribute('data-theme', 'light');
+if (document.documentElement.getAttribute('data-theme') === 'light' && themeIcon) {
     themeIcon.classList.replace('fa-moon', 'fa-sun');
 }
 
-themeToggle.addEventListener('click', () => {
-    let theme = document.documentElement.getAttribute('data-theme');
-    
-    if (theme === 'light') {
-        document.documentElement.setAttribute('data-theme', 'dark');
-        themeIcon.classList.replace('fa-sun', 'fa-moon');
-        localStorage.setItem('theme', 'dark');
-    } else {
-        document.documentElement.setAttribute('data-theme', 'light');
-        themeIcon.classList.replace('fa-moon', 'fa-sun');
-        localStorage.setItem('theme', 'light');
-    }
-});
+if (themeToggle && themeIcon) {
+    themeToggle.addEventListener('click', () => {
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        if (isLight) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            themeIcon.classList.replace('fa-sun', 'fa-moon');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+            themeIcon.classList.replace('fa-moon', 'fa-sun');
+            localStorage.setItem('theme', 'light');
+        }
+    });
+}
+
+// Initialize dynamic projects
+loadProjects();
