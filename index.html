@@ -73,7 +73,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js" defer></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            emailjs.init("ztwLi3SCmtMfeimxP");
+            if (typeof emailjs !== 'undefined') emailjs.init("ztwLi3SCmtMfeimxP");
         });
     </script>
     <link rel="stylesheet" href="assets/css/style.css">
@@ -107,24 +107,29 @@
                 <!-- Markazdagi linklar -->
                 <ul class="navbar-nav mx-auto">
                     <li class="nav-item">
-                        <a class="nav-link active" href="#start">Start</a>
+                        <a class="nav-link active" href="#start" data-i18n="nav.start">Start</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#about">About</a>
+                        <a class="nav-link" href="#about" data-i18n="nav.about">About</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#experience">Experience</a>
+                        <a class="nav-link" href="#experience" data-i18n="nav.experience">Experience</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#projects">Projects</a>
+                        <a class="nav-link" href="#projects" data-i18n="nav.projects">Projects</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#contact">Contact</a>
+                        <a class="nav-link" href="#contact" data-i18n="nav.contact">Contact</a>
                     </li>
                 </ul>
 
                 <!-- O'ng tomondagi iconlar -->
                 <div class="navbar-icons">
+                    <div class="lang-switcher" role="group" aria-label="Language selector">
+                        <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+                        <button type="button" class="lang-btn" data-lang="uz" aria-pressed="false">UZ</button>
+                        <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+                    </div>
                     <a href="https://github.com/OktamTurgun" target="_blank" rel="noopener noreferrer" class="navbar-icon" aria-label="GitHub Profile" title="GitHub">
                         <i class="fab fa-github"></i>
                     </a>
@@ -151,22 +156,22 @@
                     <div class="status-indicator"></div>
                 </div>
                 <h1>Uktam Turgunov</h1>
-                <p class="subtitle">Backend Developer | Python • Django • PostgreSQL</p>
+                <p class="subtitle" data-i18n="hero.subtitle">Backend Developer | Python • Django • PostgreSQL</p>
                 <div class="location">
                     <i class="fas fa-map-marker-alt"></i>
-                    Tashkent, Uzbekistan
+                    <span data-i18n="hero.location">Tashkent, Uzbekistan</span>
                 </div>
                 <div class="availability">
                     <i class="fas fa-circle" style="font-size: 0.5rem;"></i>
-                    Available for projects and work
+                    <span data-i18n="hero.availability">Available for projects and work</span>
                 </div>
                 <div class="hero-buttons" style="margin-top: 1.5rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
                     <a href="assets/docs/resume_uktam_turgunov.pdf" download="Uktam_Turgunov_CV.pdf"
                        class="btn btn-primary" style="font-size: 0.9rem;">
-                        <i class="fas fa-download me-2"></i> Download CV
+                        <i class="fas fa-download me-2"></i> <span data-i18n="hero.downloadCv">Download CV</span>
                     </a>
                     <a href="#contact" class="btn btn-secondary" style="font-size: 0.9rem;">
-                        <i class="fas fa-envelope me-2"></i> Contact Me
+                        <i class="fas fa-envelope me-2"></i> <span data-i18n="hero.contactMe">Contact Me</span>
                     </a>
                 </div>
             </div>
@@ -176,7 +181,7 @@
     <!-- Technologies -->
     <section class="technologies">
         <div class="container">
-            <h3 class="section-title">Technologies and Tools</h3>
+            <h3 class="section-title" data-i18n="tech.title">Technologies and Tools</h3>
             <div class="tech-grid fade-in">
                 <!-- Backend & Language -->
                 <div class="tech-item" title="Python">
@@ -237,17 +242,17 @@
                 <div class="col-lg-8 mx-auto">
                     <div class="about-content fade-in">
                         <!-- Section Header -->
-                        <h2 class="section-title" style="font-size: 2.5rem; margin-bottom: 1.5rem;">Building scalable <br>backends that work.</h2>
+                        <h2 class="section-title" style="font-size: 2.5rem; margin-bottom: 1.5rem;" data-i18n="about.title">Building scalable <br>backends that work.</h2>
                         
                         <!-- Main Text -->
-                        <p class="about-text">
+                        <p class="about-text" data-i18n="about.p1">
                             Backend developer with <span class="highlight-text">2+ years of focused learning</span> 
                             and multiple production-deployed projects. I specialize in 
                             <span class="highlight-text">Python, Django, and Django REST Framework</span>, 
                             building APIs that are clean, tested, and built to scale.
                         </p>
                         
-                        <p class="about-text">
+                        <p class="about-text" data-i18n="about.p2">
                             Currently enrolled at <span class="highlight-text">42.uz</span> (Express Backend & Algorithms) 
                             and a graduate of <span class="highlight-text">MohirDev Full Stack Python Bootcamp</span>. 
                             I'm actively seeking my first junior backend role where I can contribute and grow fast.
@@ -257,15 +262,15 @@
                         <div class="stats">
                             <div class="stat-item">
                                 <div class="stat-number" data-target="10" data-suffix="+">10+</div>
-                                <div class="stat-label">Completed Projects</div>
+                                <div class="stat-label" data-i18n="stats.projects">Completed Projects</div>
                             </div>
                             <div class="stat-item">
                                 <div class="stat-number" data-target="85" data-suffix="+">85+</div>
-                                <div class="stat-label">Unit Tests Written</div>
+                                <div class="stat-label" data-i18n="stats.tests">Unit Tests Written</div>
                             </div>
                             <div class="stat-item">
                                 <div class="stat-number" data-target="2" data-suffix="+">2+</div>
-                                <div class="stat-label">Years of Learning</div>
+                                <div class="stat-label" data-i18n="stats.years">Years of Learning</div>
                             </div>
                         </div>
                     </div>
@@ -277,8 +282,8 @@
     <!-- Experience Section -->
     <section id="experience" class="experience">
         <div class="container">
-            <h2 class="section-title fade-in">Experience</h2>
-            <p class="section-subtitle text-center fade-in">
+            <h2 class="section-title fade-in" data-i18n="exp.title">Experience</h2>
+            <p class="section-subtitle text-center fade-in" data-i18n="exp.subtitle">
                 Growth trajectory in the development area, focused on scalable solutions. <br>
                 From first lines of code to production-deployed backends with live users.
             </p>
@@ -377,17 +382,17 @@
     <!-- Projects Section -->
     <section id="projects" class="projects">
         <div class="container">
-            <h2 class="section-title fade-in">Featured Projects</h2>
-            <p class="section-subtitle text-center fade-in">
+            <h2 class="section-title fade-in" data-i18n="projects.title">Featured Projects</h2>
+            <p class="section-subtitle text-center fade-in" data-i18n="projects.subtitle">
                 Real backends built with Django, DRF, PostgreSQL and deployed to production.
             </p>
 
             <!-- Project Category Filters -->
             <div class="project-filters fade-in" role="tablist" aria-label="Filter projects by category">
-                <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All <span class="filter-count" id="count-all">10</span></button>
-                <button class="filter-btn" data-filter="fullstack" role="tab" aria-selected="false">Full-Stack</button>
-                <button class="filter-btn" data-filter="backend" role="tab" aria-selected="false">Backend API</button>
-                <button class="filter-btn" data-filter="cli" role="tab" aria-selected="false">CLI / Python</button>
+                <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true"><span data-i18n="projects.filterAll">All</span> <span class="filter-count" id="count-all">10</span></button>
+                <button class="filter-btn" data-filter="fullstack" role="tab" aria-selected="false" data-i18n="projects.filterFullstack">Full-Stack</button>
+                <button class="filter-btn" data-filter="backend" role="tab" aria-selected="false" data-i18n="projects.filterBackend">Backend API</button>
+                <button class="filter-btn" data-filter="cli" role="tab" aria-selected="false" data-i18n="projects.filterCli">CLI / Python</button>
             </div>
 
             <div class="github-summary" id="githubSummary" style="display:none;"></div>
@@ -398,16 +403,16 @@
 
             <!-- CTA Section -->
             <div class="cta-section fade-in">
-                <h3 class="cta-title">Interested in working together?</h3>
-                <p class="cta-description">
+                <h3 class="cta-title" data-i18n="cta.title">Interested in working together?</h3>
+                <p class="cta-description" data-i18n="cta.desc">
                     Let's discuss how I can help turn your idea into a production-ready backend
                 </p>
                 <div class="cta-buttons">
                     <a class="btn btn-primary" href="mailto:uktamturgunov30@gmail.com">
-                        <i class="fas fa-envelope"></i> Get in touch
+                        <i class="fas fa-envelope"></i> <span data-i18n="cta.touch">Get in touch</span>
                     </a>
-                    <a class="btn btn-secondary" href="https://github.com/OktamTurgun" target="_blank">
-                        <i class="fab fa-github"></i> View GitHub
+                    <a class="btn btn-secondary" href="https://github.com/OktamTurgun" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-github"></i> <span data-i18n="cta.github">View GitHub</span>
                     </a>
                 </div>
             </div>
@@ -416,15 +421,15 @@
 
     <section id="contact" class="contact">
         <div class="container">
-            <h2 class="section-title fade-in">Contact</h2>
-            <p class="section-subtitle text-center fade-in">
+            <h2 class="section-title fade-in" data-i18n="contact.title">Contact</h2>
+            <p class="section-subtitle text-center fade-in" data-i18n="contact.subtitle">
                 Open to junior backend roles, internships, and freelance projects. Let's build something.
             </p>
 
             <div class="row g-5 mt-2">
                 <div class="col-lg-5 fade-in">
-                    <h4 class="contact-heading">Let's work together</h4>
-                    <p class="contact-text">
+                    <h4 class="contact-heading" data-i18n="contact.heading">Let's work together</h4>
+                    <p class="contact-text" data-i18n="contact.text">
                         I'm currently available for junior backend developer positions and freelance projects.
                         Whether you have a job opportunity, project idea, or just want to say hi —
                         my inbox is always open. I typically respond within 24 hours.
@@ -450,30 +455,30 @@
                     <div class="contact-form-card">
                         <div class="row g-3 mb-3">
                             <div class="col-md-6">
-                                <label class="input-label">NAME</label>
+                                <label class="input-label" data-i18n="contact.name">NAME</label>
                                 <input type="text" id="fname" placeholder="John Doe">
                             </div>
                             <div class="col-md-6">
-                                <label class="input-label">EMAIL</label>
+                                <label class="input-label" data-i18n="contact.email">EMAIL</label>
                                 <input type="email" id="femail" placeholder="you@example.com">
                             </div>
                         </div>
 
                         <div class="mb-3">
-                            <label class="input-label">SUBJECT</label>
+                            <label class="input-label" data-i18n="contact.subject">SUBJECT</label>
                             <input type="text" id="fsubject" placeholder="Job opportunity / Collaboration">
                         </div>
 
                         <div class="mb-3">
-                            <label class="input-label">MESSAGE</label>
+                            <label class="input-label" data-i18n="contact.message">MESSAGE</label>
                             <textarea id="fmessage" placeholder="Tell me about your project or opportunity..." rows="5"></textarea>
                         </div>
 
                         <button id="sendBtn" onclick="sendMessage()" class="btn-send">
-                            <i class="fas fa-paper-plane me-2"></i> Send Message
+                            <i class="fas fa-paper-plane me-2"></i> <span data-i18n="contact.send">Send Message</span>
                         </button>
 
-                        <div id="formStatus" class="form-status-box"></div>
+                        <div id="formStatus" class="form-status-box" aria-live="polite"></div>
                     </div>
                 </div>
             </div>
@@ -490,33 +495,33 @@
             <div class="footer-grid">
                 <div class="footer-brand">
                     <h5>Uktam Turgunov</h5>
-                    <p>Backend Developer building scalable and production-ready web solutions with Python & Django.</p>
+                    <p data-i18n="footer.desc">Backend Developer building scalable and production-ready web solutions with Python & Django.</p>
                 </div>
 
                 <div class="footer-links">
-                    <h6>Navigation</h6>
+                    <h6 data-i18n="footer.nav">Navigation</h6>
                     <ul>
-                        <li><a href="#start">Start</a></li>
-                        <li><a href="#about">About</a></li>
-                        <li><a href="#experience">Experience</a></li>
-                        <li><a href="#projects">Projects</a></li>
-                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#start" data-i18n="nav.start">Start</a></li>
+                        <li><a href="#about" data-i18n="nav.about">About</a></li>
+                        <li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
+                        <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+                        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-links">
-                    <h6>Socials</h6>
+                    <h6 data-i18n="footer.socials">Socials</h6>
                     <div class="d-flex gap-3">
-                        <a href="https://github.com/OktamTurgun" class="navbar-icon" aria-label="GitHub Profile" title="GitHub"><i class="fab fa-github fa-lg"></i></a>
-                        <a href="https://linkedin.com/in/uktam-turgunov" class="navbar-icon" aria-label="LinkedIn Profile" title="LinkedIn"><i class="fab fa-linkedin fa-lg"></i></a>
-                        <a href="https://t.me/uktamturgunov" class="navbar-icon" aria-label="Telegram Channel" title="Telegram"><i class="fab fa-telegram fa-lg"></i></a>
+                        <a href="https://github.com/OktamTurgun" target="_blank" rel="noopener noreferrer" class="navbar-icon" aria-label="GitHub Profile" title="GitHub"><i class="fab fa-github fa-lg"></i></a>
+                        <a href="https://linkedin.com/in/uktam-turgunov" target="_blank" rel="noopener noreferrer" class="navbar-icon" aria-label="LinkedIn Profile" title="LinkedIn"><i class="fab fa-linkedin fa-lg"></i></a>
+                        <a href="https://t.me/uktamturgunov" target="_blank" rel="noopener noreferrer" class="navbar-icon" aria-label="Telegram Channel" title="Telegram"><i class="fab fa-telegram fa-lg"></i></a>
                     </div>
                 </div>
             </div>
 
             <div class="footer-bottom">
-                <p>&copy; 2026 Uktam Turgunov. All rights reserved.</p>
-                <p>Made with <span class="love-text">♥</span> in Tashkent</p>
+                <p data-i18n="footer.rights">&copy; 2026 Uktam Turgunov. All rights reserved.</p>
+                <p data-i18n="footer.made">Made with <span class="love-text">♥</span> in Tashkent</p>
             </div>
         </div>
     </footer>
@@ -551,6 +556,7 @@
         </div>
     </div>
 
+    <script src="assets/js/i18n.js"></script>
     <script src="assets/js/main.js"></script>
 </body>
 </html>
