@@ -106,6 +106,81 @@ navLinks.forEach(link => {
     });
 });
 
+// ── GITHUB LIVE STATS & SERVICE HEALTH ──
+const GH_USERNAME = 'OktamTurgun';
+const GH_CACHE_KEY = 'gh_stats_cache_v2';
+const GH_CACHE_TTL = 60 * 60 * 1000; // 1 hour
+const serviceStatusCache = new Map();
+
+async function loadGitHubStats() {
+    const summaryEl = document.getElementById('githubSummary');
+    if (!summaryEl) return;
+    try {
+        let data = null;
+        const cachedRaw = localStorage.getItem(GH_CACHE_KEY);
+        if (cachedRaw) {
+            const cached = JSON.parse(cachedRaw);
+            if (Date.now() - cached.ts < GH_CACHE_TTL) {
+                data = cached.data;
+            }
+        }
+
+        if (!data) {
+            const userRes = await fetch(`https://api.github.com/users/${GH_USERNAME}`);
+            if (!userRes.ok) return;
+            const user = await userRes.json();
+
+            data = {
+                publicRepos: user.public_repos
+            };
+            localStorage.setItem(GH_CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));
+        }
+
+        const liveCount = allProjects.filter(p => p.links && (p.links.demo || p.links.docs)).length;
+        summaryEl.innerHTML = `
+            <span class="github-stat-pill"><i class="fab fa-github"></i> ${data.publicRepos} Public Repos</span>
+            <span class="github-stat-pill"><i class="fas fa-server"></i> ${liveCount} Live Deployed Services</span>
+        `;
+        summaryEl.style.display = 'flex';
+    } catch {
+        // Silently ignore if offline or GitHub API rate-limited
+    }
+}
+
+async function checkServiceHealth(url, pillEl) {
+    if (!url || !pillEl) return;
+    if (serviceStatusCache.has(url)) {
+        applyStatusPill(pillEl, serviceStatusCache.get(url));
+        return;
+    }
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 4500);
+    try {
+        await fetch(url, { mode: 'no-cors', signal: controller.signal });
+        serviceStatusCache.set(url, 'online');
+        applyStatusPill(pillEl, 'online');
+    } catch {
+        serviceStatusCache.set(url, 'sleeping');
+        applyStatusPill(pillEl, 'sleeping');
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+function applyStatusPill(pillEl, state) {
+    pillEl.classList.remove('online', 'sleeping');
+    if (state === 'online') {
+        pillEl.classList.add('online');
+        pillEl.innerHTML = '<i class="fas fa-circle" style="font-size:0.45rem;"></i> Online';
+        pillEl.title = 'Service responded';
+    } else {
+        pillEl.classList.add('sleeping');
+        pillEl.innerHTML = '<i class="fas fa-moon" style="font-size:0.55rem;"></i> Cold / Timeout';
+        pillEl.title = 'Free-tier instance may be waking up';
+    }
+}
+
 // ── PROJECTS LOADING & FILTERING ──
 let allProjects = [];
 const projectsGrid = document.getElementById('projectsGrid');
@@ -120,6 +195,7 @@ async function loadProjects() {
         const countAll = document.getElementById('count-all');
         if (countAll) countAll.textContent = allProjects.length;
         renderProjects('all');
+        loadGitHubStats();
     } catch (err) {
         projectsGrid.innerHTML = `<p style="color:var(--text-secondary);text-align:center;grid-column:1/-1;">Unable to load projects dynamically. Please open via a local server or GitHub Pages.</p>`;
     }
@@ -132,6 +208,11 @@ function createProjectCard(project, index) {
 
     const tagsHtml = project.tags.map(t => `<span class="tech-tag">${t}</span>`).join('');
     const links = project.links || {};
+
+    const healthUrl = links.demo || links.docs;
+    const statusHtml = healthUrl
+        ? `<span class="status-pill" data-health-url="${healthUrl}"><i class="fas fa-circle-notch fa-spin" style="font-size:0.55rem;"></i> Check</span>`
+        : '';
 
     let linksHtml = '';
     if (links.github) {
@@ -147,8 +228,13 @@ function createProjectCard(project, index) {
 
     card.innerHTML = `
         <div class="project-header">
-            <div class="project-icon ${project.color}"></div>
-            <h4 class="project-title">${project.title}</h4>
+            <div class="project-header-left">
+                <div class="project-icon ${project.color}"></div>
+                <h4 class="project-title">${project.title}</h4>
+            </div>
+            <div class="project-badges">
+                ${statusHtml}
+            </div>
         </div>
         <p class="project-description">${project.description}</p>
         <div class="tech-tags">${tagsHtml}</div>
@@ -158,6 +244,10 @@ function createProjectCard(project, index) {
     `;
 
     card.querySelector('.btn-details').addEventListener('click', () => openProjectModal(project));
+    const pillEl = card.querySelector('.status-pill');
+    if (pillEl && healthUrl) {
+        checkServiceHealth(healthUrl, pillEl);
+    }
     return card;
 }
 
@@ -200,6 +290,21 @@ function openProjectModal(project) {
         `<span class="arch-node">${node}</span>${i < arr.length - 1 ? '<i class="fas fa-arrow-right arch-arrow"></i>' : ''}`
     ).join('');
 
+    const sampleApi = details.sampleApi;
+    const apiHtml = sampleApi ? `
+        <div class="modal-section-label" style="margin-top:1.25rem;">Sample API Endpoint</div>
+        <div class="api-preview-box">
+            <div class="api-preview-header">
+                <div class="api-endpoint-wrap">
+                    <span class="api-method-badge">${sampleApi.method}</span>
+                    <span class="api-url-text" title="${sampleApi.endpoint}">${sampleApi.endpoint}</span>
+                </div>
+                <button type="button" class="btn-copy-curl" id="copyCurlBtn"><i class="fas fa-copy me-1"></i>Copy cURL</button>
+            </div>
+            <pre class="api-json-pre">${JSON.stringify(sampleApi.response, null, 2)}</pre>
+        </div>
+    ` : '';
+
     document.getElementById('modalBody').innerHTML = `
         <div class="modal-metrics">${metricsHtml}</div>
         <div class="modal-section-label">System Architecture Flow</div>
@@ -208,7 +313,21 @@ function openProjectModal(project) {
         <p class="modal-text">${details.challenge || project.description}</p>
         <div class="modal-section-label">Engineering Solution</div>
         <p class="modal-text" style="margin-bottom:0;">${details.solution || ''}</p>
+        ${apiHtml}
     `;
+
+    const copyBtn = document.getElementById('copyCurlBtn');
+    if (copyBtn && sampleApi) {
+        copyBtn.addEventListener('click', () => {
+            const curlCmd = `curl -X ${sampleApi.method} "${sampleApi.endpoint}"`;
+            navigator.clipboard?.writeText(curlCmd).then(() => {
+                copyBtn.innerHTML = '<i class="fas fa-check me-1"></i>Copied!';
+                setTimeout(() => {
+                    copyBtn.innerHTML = '<i class="fas fa-copy me-1"></i>Copy cURL';
+                }, 1800);
+            });
+        });
+    }
 
     projectModal.classList.add('open');
     document.body.style.overflow = 'hidden';
