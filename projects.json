@@ -16,7 +16,17 @@
       "challenge": "Building a bilingual/trilingual (UZ/RU/EN) state theater portal with real-time interactive hall seating and seamless third-party Intickets checkout integration.",
       "solution": "Designed a decoupled React 19 SPA + Django 6 REST API architecture with Redis caching for show schedules, Celery async tasks, and Swagger-documented endpoints.",
       "metrics": ["3 Languages (UZ/RU/EN)", "Interactive Seat Map", "Live Production Portal"],
-      "architecture": ["React 19 + Vite", "Nginx Reverse Proxy", "Django 6 / DRF", "Redis + Celery", "PostgreSQL"]
+      "architecture": ["React 19 + Vite", "Nginx Reverse Proxy", "Django 6 / DRF", "Redis + Celery", "PostgreSQL"],
+      "sampleApi": {
+        "method": "GET",
+        "endpoint": "https://api.marionettes.uz/api/v1/shows/?lang=en",
+        "response": {
+          "count": 12,
+          "results": [
+            { "id": 1, "title": "Alpomish", "hall": "Main Stage", "price_uzs": 45000, "available_seats": 64 }
+          ]
+        }
+      }
     }
   },
   {
@@ -35,7 +45,17 @@
       "challenge": "Managing multi-tenant school operations with strict role-based access control, local payment gateway (Payme), and reliable mobile API consumption.",
       "solution": "Implemented multi-school tenant isolation, JWT + Google OAuth2 auth, Payme webhook verification, AuditMixin trail, soft delete, and automated CI/CD via GitHub Actions.",
       "metrics": ["85+ Automated Tests", "RBAC + Google OAuth2", "Payme Payment Ready"],
-      "architecture": ["Android Client", "DRF + JWT / OAuth2", "Redis Cache", "Celery Workers", "PostgreSQL"]
+      "architecture": ["Android Client", "DRF + JWT / OAuth2", "Redis Cache", "Celery Workers", "PostgreSQL"],
+      "sampleApi": {
+        "method": "GET",
+        "endpoint": "https://educore-crm.onrender.com/api/v1/schools/stats/",
+        "response": {
+          "school": "EduCore Tashkent",
+          "active_students": 420,
+          "attendance_rate": "96.4%",
+          "payment_gateway": "Payme"
+        }
+      }
     }
   },
   {
@@ -54,7 +74,18 @@
       "challenge": "Handling high-read product catalog queries and secure asynchronous Stripe checkout without blocking API response times.",
       "solution": "Added Redis query caching with smart invalidation (achieving 12.3x speedup), Celery background order emails, and comprehensive pytest/unittest coverage.",
       "metrics": ["12.3x Faster w/ Redis", "199 Passing Tests", "84% Code Coverage"],
-      "architecture": ["REST Client", "Django / DRF", "Redis Cache", "Celery + Stripe", "PostgreSQL"]
+      "architecture": ["REST Client", "Django / DRF", "Redis Cache", "Celery + Stripe", "PostgreSQL"],
+      "sampleApi": {
+        "method": "GET",
+        "endpoint": "https://web-production-895e9.up.railway.app/api/v1/products/",
+        "response": {
+          "cached": true,
+          "latency_ms": 14,
+          "results": [
+            { "id": 101, "name": "Mechanical Keyboard", "price": "129.00", "in_stock": true }
+          ]
+        }
+      }
     }
   },
   {
@@ -73,7 +104,17 @@
       "challenge": "Supporting dual-channel registration (email/phone OTP), media-heavy feeds, and protection against brute-force / spam requests.",
       "solution": "Built custom DRF throttling/rate limiting, async OTP & notification dispatch via Celery/Redis, and OpenAPI 3.0 schema documentation.",
       "metrics": ["Dual-Channel Auth", "DRF Rate Limiting", "Async Celery Tasks"],
-      "architecture": ["Client App", "DRF + Throttle", "Celery + Redis", "PostgreSQL"]
+      "architecture": ["Client App", "DRF + Throttle", "Celery + Redis", "PostgreSQL"],
+      "sampleApi": {
+        "method": "GET",
+        "endpoint": "https://instagram-clone-api-yzug.onrender.com/api/v1/posts/feed/",
+        "response": {
+          "rate_limit": "100/min",
+          "results": [
+            { "id": 42, "author": "oktam", "likes_count": 128, "comments_count": 14 }
+          ]
+        }
+      }
     }
   },
   {
